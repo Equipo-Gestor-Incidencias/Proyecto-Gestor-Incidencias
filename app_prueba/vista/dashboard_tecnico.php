@@ -55,20 +55,28 @@ $totalCriticos = $pdo-> query($sqlCriticos)->fetchColumn();
         <div class="contenedor-tecnico">
             <section class="tarjetas">
                 <div class="tarjeta">
+                    <a href="listado_incidencias.php?estado=abierta">
                     <h3>tikets abiertos</h3>
                     <p><?=  $totalAbiertos ?></p>
+                    </a>
                 </div>
                 <div class="tarjeta">
+                    <a href="listado_incidencias.php?estado=en_proceso">
                     <h3>en progreso</h3>
                     <p><?=  $totalProgreso ?></p>
+                    </a>
                 </div>
                 <div class="tarjeta">
+                    <a href="listado_incidencias.php?estado=resuelta">
                     <h3>resueltos</h3>
                     <p><?=  $totalResueltos ?></p>
+                    </a>
                 </div>
                 <div class="tarjeta">
+                    <a href="listado_incidencias.php?prioridad=critica">
                     <h3>tikets criticos</h3>
                     <p><?=  $totalCriticos ?></p>
+                    </a>
                 </div>
             </section>
             <hr>
