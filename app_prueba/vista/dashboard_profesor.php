@@ -1,3 +1,21 @@
+<?php
+session_start();
+
+// comprobamos que haya sesion activa y que el rol sea el de tecnico
+if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'profesor') {
+    header("location: ../vista/dashboard_profesor.php");
+    exit;
+}
+require_once("../proceso/conexion_bd.php");
+
+$sql = "SELECT id, asunto, prioridad, estado, fecha_creacion FROM incidencias";
+$stmt = $pdo->query($sql);
+$incidencias = $stmt->fetchAll();
+
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +27,36 @@
 <body class="areas">
     <header class="header"><?php include("../reutilizable/header.php"); ?></header>
     <aside class="aside"><?php include("../reutilizable/menu_lateral.php"); ?></aside>
-    <main class="main"><h1>ya tenemos la cabecera comun</h1></main>
+    <main class="main">
+        <div class="contenedor-tiket-activos">
+            <h1>Mis ticket activos</h1>
+            <a href="nueva_incidencia.php">Nueva incidencia</a>
+        </div>
+        <div>
+            <table>
+                <thead>
+                    <tr><th>id</th><th>DETALLE</th><th>PRIORIDAD</th><th>ESTADO</th></tr>
+                </thead>
+                
+                <tbody>
+                    <?php foreach ($incidencias as $incidencia): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($incidencia ['id']) ?></td>
+                                <td><?= htmlspecialchars($incidencia ['asunto']) ?></td>
+                                <td><?= htmlspecialchars($incidencia ['prioridad']) ?></td>
+                                <td><?= htmlspecialchars($incidencia ['estado']) ?></td>
+                                <td><?= htmlspecialchars($incidencia ['fecha_creacion']) ?></td>
+                            </tr>
+                            <?php endforeach; ?>
+                </tbody>
+                
+                
+            </table>
+        </div>
+
+
+
+</main>
     <footer class="footer"><?php include("../reutilizable/footer.php"); ?></footer>
 </body>
 </html>

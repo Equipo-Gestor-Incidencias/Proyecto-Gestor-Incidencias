@@ -8,11 +8,32 @@ if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'tecnico') {
 }
 require_once("../proceso/conexion_bd.php");
 
+
+//consultas para la tabla de incidencias
 $sql = "SELECT id, asunto, prioridad, estado, fecha_creacion FROM incidencias";
 $stmt = $pdo->query($sql);
 $incidencias = $stmt->fetchAll();
 
 ?>
+
+
+<?php
+// consultas a la base de datos para las tarjetas 
+$sqlAbiertos = "SELECT COUNT(*) FROM incidencias WHERE estado = 'abierta'";
+$totalAbiertos = $pdo->query($sqlAbiertos)->fetchColumn();
+
+$sqlProgreso = "SELECT COUNT(*) FROM incidencias WHERE estado = 'en_proceso'";
+$totalProgreso = $pdo->query($sqlProgreso)->fetchColumn();
+
+$sqlResueltos = "SELECT COUNT(*) FROM incidencias WHERE estado = 'resuelta'";
+$totalResueltos = $pdo->query($sqlResueltos)->fetchColumn();
+
+$sqlCriticos = "SELECT COUNT(*) FROM incidencias WHERE prioridad = 'critica'";
+$totalCriticos = $pdo-> query($sqlCriticos)->fetchColumn();
+
+?>
+
+
 
 <!DOCTYPE html>
 <html lang="es">
@@ -35,19 +56,19 @@ $incidencias = $stmt->fetchAll();
             <section class="tarjetas">
                 <div class="tarjeta">
                     <h3>tikets abiertos</h3>
-                    <p>nº de tiket abiertos</p>
+                    <p><?=  $totalAbiertos ?></p>
                 </div>
                 <div class="tarjeta">
                     <h3>en progreso</h3>
-                    <p>nº de tiket en progreso</p>
+                    <p><?=  $totalProgreso ?></p>
                 </div>
                 <div class="tarjeta">
                     <h3>resueltos</h3>
-                    <p>nº de tiket resueltos</p>
+                    <p><?=  $totalResueltos ?></p>
                 </div>
                 <div class="tarjeta">
                     <h3>tikets criticos</h3>
-                    <p>nº de tiket criticos</p>
+                    <p><?=  $totalCriticos ?></p>
                 </div>
             </section>
             <hr>
