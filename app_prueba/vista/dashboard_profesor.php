@@ -29,19 +29,19 @@ $incidencias = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Dashboard Profesor</title>
     <link rel="stylesheet" href="../css/estilos.css">
 </head>
 <body class="areas">
     <header class="header"><?php include("../reutilizable/header.php"); ?></header>
     <aside class="aside"><?php include("../reutilizable/menu_lateral.php"); ?></aside>
     <main class="main">
-        <div class="contenedor-tiket-activos">
+        <div class="contenedor_ticket_activos">
             <h1>Mis ticket activos</h1>
-            <a href="nueva_incidencia.php">Nueva incidencia</a>
+            <a class="boton_nueva_incidencia" href="nueva_incidencia.php">Nueva incidencia</a>
         </div>
-        <div>
-            <table>
+        <div class="bloque-tabla">
+            <table class="tabla">
                 <thead>
                     <tr><th>id</th><th>DETALLE</th><th>PRIORIDAD</th><th>ESTADO</th></tr>
                 </thead>
