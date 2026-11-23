@@ -27,7 +27,9 @@ require_once("../proceso/conexion_bd.php");
     <aside class="aside"><?php include("../reutilizable/menu_lateral.php"); ?></aside>
 
     <main class="main">
+        <h1 style="text-align: center;">Formulario Nueva Incidencia</h1>
     <div class="contenedor_nueva_incidencia">
+       
         <form class="form_incidencia" method="POST" action="../proceso/guardar_incidencia.php">
             <label class="label_incidencia" for="asunto">Asunto</label>
             <input type="text" name="asunto" id="asunto" required placeholder="titulo del problema"> 
@@ -44,7 +46,7 @@ require_once("../proceso/conexion_bd.php");
             <label class="label_incidencia" for="descripcion">Descripcion detallada</label>
             <textarea rows="10" cols="50" type="textarea" name="descripcion" id="descripcion" required placeholder="descripcion de la incidencia"></textarea>
 
-            <button type="submit">enviar</button>
+            <button class="enviar" type="submit">enviar</button>
 
 
         </form>

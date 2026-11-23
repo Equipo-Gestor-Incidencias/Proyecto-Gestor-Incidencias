@@ -117,6 +117,7 @@ ol {
 
 .sidebar li{
     padding: 10px;
+    list-style: none;
    
 }
 
@@ -192,7 +193,7 @@ ol {
 
 .tarjeta p {
     font-size: 30px;
-    color: rgb(129, 130, 128);
+    color: hsl(90, 1%, 51%);
     padding: 10px;
     text-align: center;
     font-weight: bold;
@@ -252,8 +253,26 @@ ol {
 }
 /*--------------------------------------   DASHBOARD PROFESOR  ----------------------------------*/
 
+.boton_nueva_incidencia {
+    border: 2px solid black;
+    border-radius: 20px;
+    margin: 1rem;
+    padding: 1rem;
+    font-size: medium;
+    color: white;
+    font-weight: bold;
+    border-bottom: 3px;
+    background-color: #94a3b8;;
+}
 
+.contenedor_ticket_activos {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin: 2rem;
+}
 
+/*(el estilo de la tabla es el mismo que el estilo de la tabla del tecnico)*/
 
 
 /*----------------------------------------- NUEVA INCIDENCIA ------------------------------------*/
@@ -275,12 +294,28 @@ ol {
     padding: 2rem;
     
 }
-
+s
 .label_incidencia {
     text-align: center;
     padding: 1rem;
-    
 }
+
+.enviar {
+    border: 2px solid black;
+    border-radius: 20px;
+    padding: 1rem;
+    margin: 1rem;
+}
+
+input,
+select,
+textarea {
+    border: 2px solid black;
+    border-radius: 20px;
+    margin: 0.5rem;
+    padding: 0.5rem;
+}
+
 
 
 /*---------------------------------------- FOOTER------------------------------------------------*/

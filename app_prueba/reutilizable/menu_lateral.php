@@ -1,6 +1,6 @@
 <!-- menu_lateral.php -->
 <aside class="sidebar">
-    <div>
+    <div >
     <h3>Menú Principal</h3>
     <ul>
    
@@ -20,7 +20,7 @@
             <li><a href="perfil.php">Incidencias en proceso</a></li>
         <?php endif; ?>
     </div>
-    <div>
+    <div >
         <li><a href="../vista/perfil.php">Mi perfil</a></li>
         <li><a href="../proceso/proceso_logout.php">Cerrar Sesión</a></li>
     </div>
