@@ -3,14 +3,22 @@ session_start();
 
 // comprobamos que haya sesion activa y que el rol sea el de tecnico
 if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'profesor') {
-    header("location: ../vista/dashboard_profesor.php");
+    header("location: ../vista/index.php");
     exit;
 }
 require_once("../proceso/conexion_bd.php");
 
-$sql = "SELECT id, asunto, prioridad, estado, fecha_creacion FROM incidencias";
-$stmt = $pdo->query($sql);
+$id_profesor = $_SESSION['id_usuario'] ?? $_SESSION['id_profesor'] ?? 0;
+
+$sql = "SELECT id, asunto, prioridad, estado, fecha_creacion 
+        FROM incidencias
+        WHERE id_profesor = :id_profesor
+        ORDER BY fecha_creacion DESC";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute([':id_profesor' => $id_profesor]);
 $incidencias = $stmt->fetchAll();
+
 
 
 
