@@ -8,7 +8,7 @@
 <body>
     <header class="header">
     <h1>Panel de Control - Instituto</h1>
-    <nav>
+    <nav class="navegador">
         <a href="../vista/index.php">Inicio</a> | 
         <a href="perfil.php">Mi Perfil</a> | 
         <a href="logout.php">Cerrar Sesión</a>

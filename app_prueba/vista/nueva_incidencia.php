@@ -1,3 +1,17 @@
+<?php
+session_start();
+
+// comprobamos que haya sesion activa y que el rol sea el de tecnico
+if (!isset($_SESSION['rol']) || !in_array($_SESSION['rol'], ['tecnico', 'profesor'])){
+    header(("Location: ../vista/index.php"));
+    exit;
+}
+
+
+require_once("../proceso/conexion_bd.php");
+
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,8 +22,11 @@
     <link rel="stylesheet" href="../css/estilos.css">
 </head>
 
-<body>
+<body class="areas">
+    <header class="header"><?php include("../reutilizable/header.php"); ?></header>
+    <aside class="aside"><?php include("../reutilizable/menu_lateral.php"); ?></aside>
 
+    <main class="main">
     <div class="contenedor_nueva_incidencia">
         <form class="form_incidencia" method="POST" action="../proceso/guardar_incidencia.php">
             <label class="label_incidencia" for="asunto">Asunto</label>
@@ -33,7 +50,9 @@
         </form>
 
     </div>
+    </main>
 
+    <footer class="footer"><?php include("../reutilizable/footer.php"); ?></footer>
 </body>
 
 </html>

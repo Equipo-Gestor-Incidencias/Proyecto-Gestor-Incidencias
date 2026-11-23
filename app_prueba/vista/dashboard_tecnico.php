@@ -9,8 +9,33 @@ if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'tecnico') {
 require_once("../proceso/conexion_bd.php");
 
 
+//ordenar segun select
+$ordenar = $_GET['ordenar'] ?? '';
+
+switch ($ordenar) {
+    case 'id':
+        $orderBy = 'id ASC';
+        break;
+    case 'estado':
+        $orderBy = 'estado ASC';
+        break;
+    case 'prioridad':
+        $orderBy = "FIELD(prioridad, 'critica', 'alta', 'media', 'baja')";
+        break;
+    case 'fecha':
+        $orderBy = 'fecha_creacion DESC, id DESC';
+        break;
+    default:
+        $orderBy = 'fecha_creacion DESC, id DESC';
+        break;
+}
+
+
 //consultas para la tabla de incidencias
-$sql = "SELECT id, asunto, prioridad, estado, fecha_creacion FROM incidencias";
+$sql = "SELECT id, asunto, prioridad, estado, fecha_creacion 
+        FROM incidencias
+        ORDER BY $orderBy
+        LIMIT 7";
 $stmt = $pdo->query($sql);
 $incidencias = $stmt->fetchAll();
 
@@ -29,7 +54,7 @@ $sqlResueltos = "SELECT COUNT(*) FROM incidencias WHERE estado = 'resuelta'";
 $totalResueltos = $pdo->query($sqlResueltos)->fetchColumn();
 
 $sqlCriticos = "SELECT COUNT(*) FROM incidencias WHERE prioridad = 'critica'";
-$totalCriticos = $pdo-> query($sqlCriticos)->fetchColumn();
+$totalCriticos = $pdo->query($sqlCriticos)->fetchColumn();
 
 ?>
 
@@ -41,7 +66,7 @@ $totalCriticos = $pdo-> query($sqlCriticos)->fetchColumn();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Dashboard Tecnico</title>
     <link rel="stylesheet" href="../css/estilos.css">
 </head>
 
@@ -51,42 +76,43 @@ $totalCriticos = $pdo-> query($sqlCriticos)->fetchColumn();
 
 
     <main class="main">
-        <h2>dashboard</h2>
+        <h2>DASHBOARD TECNICO</h2>
         <div class="contenedor-tecnico">
             <section class="tarjetas">
                 <div class="tarjeta">
                     <a href="listado_incidencias.php?estado=abierta">
-                    <h3>tikets abiertos</h3>
-                    <p><?=  $totalAbiertos ?></p>
+                        <h3>Tikets abiertos</h3>
+                        <p><?= $totalAbiertos ?></p>
                     </a>
                 </div>
                 <div class="tarjeta">
                     <a href="listado_incidencias.php?estado=en_proceso">
-                    <h3>en progreso</h3>
-                    <p><?=  $totalProgreso ?></p>
+                        <h3>Ticket En Progreso</h3>
+                        <p><?= $totalProgreso ?></p>
                     </a>
                 </div>
                 <div class="tarjeta">
                     <a href="listado_incidencias.php?estado=resuelta">
-                    <h3>resueltos</h3>
-                    <p><?=  $totalResueltos ?></p>
+                        <h3>Ticket Resueltos</h3>
+                        <p><?= $totalResueltos ?></p>
                     </a>
                 </div>
                 <div class="tarjeta">
                     <a href="listado_incidencias.php?prioridad=critica">
-                    <h3>tikets criticos</h3>
-                    <p><?=  $totalCriticos ?></p>
+                        <h3>Tikets criticos</h3>
+                        <p style="color: red;"><?= $totalCriticos ?></p>
                     </a>
                 </div>
             </section>
             <hr>
             <section>
                 <div class="ticket-recientes">
-                    <h2>mis tickets recientes</h2>
+                    <h2>Mis Tickets Recientes</h2>
                     <form method="GET" action="" class="caja-opcion">
                         <select name="ordenar" onchange="this.form.submit()">
+                            <option value="">ORDENAR POR</option>
                             <option value="id">por ID</option>
-                            <option value="asunto">POR ASUNTO</option>
+                            <option value="estado">POR ESTADO</option>
                             <option value="prioridad">POR PRIORIDAD</option>
                             <option value="fecha">POR FECHA</option>
                         </select>
@@ -96,22 +122,33 @@ $totalCriticos = $pdo-> query($sqlCriticos)->fetchColumn();
                     <table class="tabla">
                         <thead>
                             <tr>
-                                <th>id tickets</th>
-                                <th>asunto</th>
-                                <th>prioridad</th>
-                                <th>estado</th>
-                                <th>fecha de creacion</th>
+                                <th>ID tickets</th>
+                                <th>Asunto</th>
+                                <th>Prioridad</th>
+                                <th>Estado</th>
+                                <th>Fecha de creacion</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php foreach ($incidencias as $incidencia): ?>
-                            <tr>
-                                <td><?= htmlspecialchars($incidencia ['id']) ?></td>
-                                <td><?= htmlspecialchars($incidencia ['asunto']) ?></td>
-                                <td><?= htmlspecialchars($incidencia ['prioridad']) ?></td>
-                                <td><?= htmlspecialchars($incidencia ['estado']) ?></td>
-                                <td><?= htmlspecialchars($incidencia ['fecha_creacion']) ?></td>
-                            </tr>
+                                <tr>
+                                    <td><?= htmlspecialchars($incidencia['id']) ?></td>
+                                    <td><?= htmlspecialchars($incidencia['asunto']) ?></td>
+                                    <td><?= htmlspecialchars($incidencia['prioridad']) ?></td>
+                                    <td><?= htmlspecialchars($incidencia['estado']) ?></td>
+                                    <td><?= htmlspecialchars($incidencia['fecha_creacion']) ?></td>
+                                    <td>
+                                        <form action="../proceso/cambiar_estado_incidencia.php." method="POST">
+                                           <input type="hidden" name="id" value="<?= (int) $incidencia['id'] ?>">
+                                        <select name="estado">
+                                            <option value="abierta" <?= $incidencia['estado'] === 'abierta' ? 'selected' : '' ?>>abierta</option>
+                                            <option value="en_proceso" <?= $incidencia['estado'] === 'en_proceso' ? 'selected' : '' ?>>en_proceso</option>
+                                            <option value="resuelta" <?= $incidencia['estado'] === 'resuelta' ? 'selected' : '' ?>>resuelta</option>
+                                        </select>
+                                        <button type="submit">Guardar</button>
+                                        </form>
+                                    </td>
+                                </tr>
                             <?php endforeach; ?>
                         </tbody>
                     </table>
@@ -122,9 +159,6 @@ $totalCriticos = $pdo-> query($sqlCriticos)->fetchColumn();
 
 
     </main>
-
-
-
 
     <footer class="footer"><?php include("../reutilizable/footer.php"); ?></footer>
 </body>
