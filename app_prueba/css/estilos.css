@@ -18,7 +18,7 @@ a {
 
 ul,
 ol {
-  list-style: none; 
+    list-style: none;
 }
 
 .areas > header,
@@ -26,6 +26,7 @@ ol {
 .areas > main,
 .areas > footer {
     min-width: 0;
+    min-height: 0;
 }
 
 .formulario {
@@ -59,47 +60,23 @@ ol {
         "footer";
 }
 
-/* Escritorio: 2 columnas (aside a la izquierda y main a la derecha) */
-@media (min-width: 768px) {
-    .areas {
-        grid-template-columns: 220px 1fr;
-        /* Columna izquierda (aside) y resto (main) */
-        grid-template-rows: auto 1fr auto;
-        grid-template-areas:
-            "header header"
-            "aside  main"
-            "footer footer";
-    }
-}
-
 /*----------------------------------------    HEADER   ------------------------------------------------------*/
+
+
 .areas > header {
     grid-area: header;
     border: 5px solid black;
-    padding: 1rem;
+   
 }
 
 .areas > header .header {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 1px;
 }
 
-.navegador a{
+.navegador a {
     color: white;
-}
-
-@media (min-width: 768px) {
-    .areas > header {
-        padding: 2rem;
-    }
-
-    .areas > header .header {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0;
-    }
 }
 
 /*------------------------------------------    ASIDE     ------------------------------------------------------------*/
@@ -108,33 +85,25 @@ ol {
     grid-area: aside;
     border: 1px solid black;
     background-color: #cbd5e1;
+
 }
 
-.sidebar a{
+.sidebar a {
     color: green;
     font-weight: 700;
 }
 
-.sidebar li{
+.sidebar li {
     padding: 10px;
     list-style: none;
-   
 }
 
-.sidebar{
+.sidebar {
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
-    gap: 4rem;
+    justify-content: space-between;
+    gap: 1rem;
 }
-
-@media (min-width: 768px) {
-    .areas > aside {
-        padding: 2rem;
-    }
-}
-
-
 
 /*------------------------------------------        MAIN         -------------------------------------------------------*/
 .areas > main {
@@ -142,16 +111,10 @@ ol {
     grid-area: main;
     border: 1px solid black;
     background-color: rgba(239, 251, 229, 0.71);
-}
 
-@media (min-width: 768px) {
-    .areas > main {
-        padding: 2rem;
-    }
 }
 
 /*-------------------------------------    DASHBOARD TECNICO   --------------------------------------------------------*/
-
 .contenedor-tecnico {
     display: flex;
     flex-direction: column;
@@ -163,12 +126,6 @@ ol {
     gap: 20px;
     flex-wrap: wrap;
     padding-bottom: 2rem;
-}
-
-@media (min-width: 768px) {
-    .tarjetas {
-        padding-bottom: 3rem;
-    }
 }
 
 .tarjeta {
@@ -183,7 +140,6 @@ ol {
     padding: 1.25rem;
 }
 
-
 .tarjeta h3 {
     font-weight: bold;
     font-size: 20px;
@@ -194,34 +150,15 @@ ol {
 .tarjeta p {
     font-size: 30px;
     color: hsl(90, 1%, 51%);
-    padding: 10px;
+    padding: 5px;
     text-align: center;
     font-weight: bold;
-}
-
-@media (min-width: 768px) {
-    .tarjeta {
-        padding: 2rem;
-    }
 }
 
 .ticket-recientes {
     display: flex;
     flex-direction: column;
     gap: 10px;
-}
-
-@media (min-width: 768px) {
-    .ticket-recientes {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0;
-    }
-}
-
-.caja-opcion {
-    border: 3px solid black;
 }
 
 .bloque-tabla {
@@ -251,8 +188,8 @@ ol {
     border-bottom: 2px solid #94a3b8;
     /* Línea de abajo un poco más marcada en la cabecera */
 }
-/*--------------------------------------   DASHBOARD PROFESOR  ----------------------------------*/
 
+/*--------------------------------------   DASHBOARD PROFESOR  ----------------------------------*/
 .boton_nueva_incidencia {
     border: 2px solid black;
     border-radius: 20px;
@@ -262,7 +199,7 @@ ol {
     color: white;
     font-weight: bold;
     border-bottom: 3px;
-    background-color: #94a3b8;;
+    background-color: #94a3b8;
 }
 
 .contenedor_ticket_activos {
@@ -274,27 +211,23 @@ ol {
 
 /*(el estilo de la tabla es el mismo que el estilo de la tabla del tecnico)*/
 
-
 /*----------------------------------------- NUEVA INCIDENCIA ------------------------------------*/
-
 .contenedor_nueva_incidencia {
     border: 1px solid black;
     border-radius: 20px;
     background-color: #94a3b8;
-   
-    max-width: 600px;
-    width: auto;
-    margin: 100px auto;
-    padding: 1.5rem;
+    max-width: 900px;
+    width: 100%;
+    margin: 20px auto;
+    padding: 1rem;
 }
 
 .form_incidencia {
     display: flex;
     flex-direction: column;
-    padding: 2rem;
-    
+    padding: 1rem;
 }
-s
+
 .label_incidencia {
     text-align: center;
     padding: 1rem;
@@ -304,7 +237,7 @@ s
     border: 2px solid black;
     border-radius: 20px;
     padding: 1rem;
-    margin: 1rem;
+    margin: 0.5rem;
 }
 
 input,
@@ -316,8 +249,6 @@ textarea {
     padding: 0.5rem;
 }
 
-
-
 /*---------------------------------------- FOOTER------------------------------------------------*/
 .areas > footer {
     grid-area: footer;
@@ -325,8 +256,68 @@ textarea {
     padding: 1rem;
 }
 
+/*---------------------------------------- MEDIA QUERIES ----------------------------------------*/
 @media (min-width: 768px) {
-    .areas > footer {
+   
+
+    /* Escritorio: 2 columnas (aside a la izquierda y main a la derecha) */
+    .areas {
+        height: 100vh;
+        overflow: hidden;
+        grid-template-columns: 220px 1fr;
+        /* Columna izquierda (aside) y resto (main) */
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "header header"
+            "aside  main"
+            "footer footer";
+    }
+
+    /*------------------------------------ HEADER (ESCRITORIO) ----------------------------------*/
+    .areas > header {
         padding: 2rem;
+    }
+
+    .areas > header .header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0;
+    }
+
+    /*------------------------------------- ASIDE (ESCRITORIO) ----------------------------------*/
+    .areas > aside {
+        padding: 2rem;
+    }
+
+    /*-------------------------------------- MAIN (ESCRITORIO) ----------------------------------*/
+    .areas > main {
+        padding: 2rem;
+        grid-area: main;
+        border: 1px solid black;
+        background-color: rgba(239, 251, 229, 0.71);
+        overflow-y: auto;
+        min-height: 0;
+    }
+
+    /*------------------------------- DASHBOARD TECNICO (ESCRITORIO) ------------------------------*/
+    .tarjetas {
+        padding-bottom: 3rem;
+    }
+
+    .tarjeta {
+        padding: 1rem;
+    }
+
+    .ticket-recientes {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0;
+    }
+
+    /*------------------------------------ FOOTER (ESCRITORIO) ----------------------------------*/
+    .areas > footer {
+        padding: 0.5rem;
     }
 }

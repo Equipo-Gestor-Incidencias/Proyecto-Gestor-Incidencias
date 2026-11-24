@@ -13,6 +13,7 @@ $id_profesor = $_SESSION['id_usuario'] ?? $_SESSION['id_profesor'] ?? 0;
 $sql = "SELECT id, asunto, prioridad, estado, fecha_creacion 
         FROM incidencias
         WHERE id_profesor = :id_profesor
+            AND estado IN ('abierta', 'en_proceso')
         ORDER BY fecha_creacion DESC";
 
 $stmt = $pdo->prepare($sql);
@@ -43,7 +44,7 @@ $incidencias = $stmt->fetchAll();
         <div class="bloque-tabla">
             <table class="tabla">
                 <thead>
-                    <tr><th>id</th><th>DETALLE</th><th>PRIORIDAD</th><th>ESTADO</th></tr>
+                    <tr><th>id</th><th>DETALLE</th><th>PRIORIDAD</th><th>ESTADO</th><tr>FECHA DE CREACION</tr>
                 </thead>
                 
                 <tbody>
