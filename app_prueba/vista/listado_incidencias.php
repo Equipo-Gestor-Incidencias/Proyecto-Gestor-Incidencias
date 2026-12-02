@@ -1,4 +1,12 @@
 <?php
+session_start();
+
+if (!isset($_SESSION['rol'] )|| $_SESSION['rol'] !== 'tecnico'){
+    header("Location: index.php");
+    exit;
+}
+
+
 require_once "../proceso/conexion_bd.php";
 
 $estados_validos = ["abierta", "en_proceso", "resuelta"];

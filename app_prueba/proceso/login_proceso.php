@@ -29,7 +29,7 @@ if ($usuario && password_verify($password, $usuario["password"])){
 
     if ($usuario["rol"] === "tecnico") {
         header("Location: ../vista/dashboard_tecnico.php");
-    }else{
+    }elseif($usuario['rol'] === "profesor"){
         header("Location: ../vista/dashboard_profesor.php");
     }
     exit;

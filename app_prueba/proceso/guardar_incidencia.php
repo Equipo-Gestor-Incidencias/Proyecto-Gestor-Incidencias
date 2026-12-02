@@ -27,6 +27,14 @@ if ($asunto === "" || $descripcion === "" || $prioridad === "") {
     exit;
 }
 
+
+$prioridades_validas = ["baja", "media", "alta" ,"critica"];
+if (!in_array($prioridad, $prioridades_validas, true)){
+    header("Location: ../vista/nueva_incidencia.php?error=prioridad_invalida");
+    exit;
+}
+
+
 // 3) conectar a la base de datos con PDO y ejecutar un INSERT usando consultas preparadas
 require_once "conexion_bd.php";
 

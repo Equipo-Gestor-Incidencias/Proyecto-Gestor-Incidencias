@@ -23,7 +23,7 @@ require_once("../proceso/conexion_bd.php");
 </head>
 
 <body class="areas">
-    <header class="header"><?php include("../reutilizable/header.php"); ?></header>
+   <?php include("../reutilizable/header.php"); ?>
     <aside class="aside"><?php include("../reutilizable/menu_lateral.php"); ?></aside>
 
     <main class="main">
@@ -37,6 +37,7 @@ require_once("../proceso/conexion_bd.php");
             <label class="label_incidencia" for="prioridad">Prioridad</label>
             <select name="prioridad" id="prioridad" required>
                 <option value="">Selecciona una prioridad</option>
+                <option value="media">Media</option>
                 <option value="baja">Baja</option>
                 <option value="critica">Critica</option>
                 <option value="alta">Alta</option>
