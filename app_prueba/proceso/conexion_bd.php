@@ -17,6 +17,10 @@ try {
 
     
 } catch (PDOException $e) {
-    echo "Error de conexión: " . $e->getMessage();
+   die("No se pudo conectar con la base de datos. Comprueba que esté disponible");
 }
 ?>
+
+
+
+
