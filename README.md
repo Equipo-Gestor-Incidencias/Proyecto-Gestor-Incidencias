@@ -62,3 +62,7 @@ erDiagram
 - **Técnico.** `incidencias.id_tecnico` también apunta a `usuarios.id`. Un técnico puede tener asignadas varias incidencias, y una incidencia puede estar pendiente de asignación.
 
 Cada incidencia puede guardar como máximo un profesor y un técnico. Los roles se guardan en la columna `usuarios.rol`.
+
+## Documentación técnica
+
+Consulta el [índice de documentación](doc/README.md) para ver la instalación, los roles, la base de datos y las pruebas.
