@@ -2,7 +2,7 @@
 session_start();
 
 // 1) comprobar que el usuario esté logueado y que venga por POST
-if (!isset($_SESSION["rol"]) || $_SERVER["REQUEST_METHOD"] !== "POST") {
+if (!in_array($_SESSION["rol"] ?? null, ["profesor", "tecnico"], true) || $_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: ../vista/index.php");
     exit;
 }
