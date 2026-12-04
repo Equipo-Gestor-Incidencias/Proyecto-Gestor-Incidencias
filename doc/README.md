@@ -2,6 +2,7 @@
 
 | Documento | Contenido |
 |---|---|
+| [Primeros pasos con TicketDesk](onboarding.md) | Estado actual, objetivo de la V1 y mejoras previstas. |
 | [Puesta en marcha](instalacion.md) | Preparar el gestor en Laragon y MySQL. |
 | [Funcionamiento](funcionamiento.md) | Pantallas, roles y recorrido de una incidencia. |
 | [Base de datos](base-de-datos.md) | Diagrama, estructura y migración del rol administrador. |
