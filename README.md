@@ -29,3 +29,36 @@ Aplicación web centralizada diseñada para registrar y resolver incidencias inf
 * **Backend:** PHP.
 * **Base de Datos:** MySQL (gestionada con HeidiSQL / phpMyAdmin).
 * **Entorno Local y Control de Versiones:** Laragon, Visual Studio Code y GitHub.
+
+## Diseño de la base de datos
+
+El gestor usa las tablas `usuarios` e `incidencias`. El archivo [schema.sql](app_prueba/database/schema.sql) crea ambas tablas en una base MySQL vacía.
+
+```mermaid
+erDiagram
+    usuarios |o..o{ incidencias : "profesor de la incidencia"
+    usuarios |o..o{ incidencias : "técnico asignado"
+
+    usuarios {
+        int id PK
+        varchar nombre
+        varchar email UK
+        varchar password "hash de la contraseña"
+        enum rol "profesor, tecnico o admin"
+    }
+    incidencias {
+        int id PK
+        varchar asunto
+        text descripcion
+        enum prioridad
+        enum estado
+        datetime fecha_creacion
+        int id_profesor FK "puede quedar vacío"
+        int id_tecnico FK "puede quedar vacío"
+    }
+```
+
+- **Profesor.** `incidencias.id_profesor` apunta a `usuarios.id`. Un profesor puede tener varias incidencias asociadas.
+- **Técnico.** `incidencias.id_tecnico` también apunta a `usuarios.id`. Un técnico puede tener asignadas varias incidencias, y una incidencia puede estar pendiente de asignación.
+
+Cada incidencia puede guardar como máximo un profesor y un técnico. Los roles se guardan en la columna `usuarios.rol`.
