@@ -47,6 +47,9 @@ require_once("../proceso/conexion_bd.php");
             <label class="label_incidencia" for="descripcion">Descripcion detallada</label>
             <textarea rows="10" cols="50" type="textarea" name="descripcion" id="descripcion" required placeholder="descripcion de la incidencia"></textarea>
 
+            <label class="label_incidencia" for="ubicacion">Aula o ubicación (obligatorio)</label>
+            <input type="text" name="ubicacion" id="ubicacion" maxlength="150" required placeholder="Ejemplo: Aula 12">
+
             <button class="enviar" type="submit">enviar</button>
 
 
