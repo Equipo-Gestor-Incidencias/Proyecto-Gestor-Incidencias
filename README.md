@@ -56,7 +56,6 @@ erDiagram
         int id_profesor FK "puede quedar vacío"
         int id_tecnico FK "puede quedar vacío"
     }
-}
 ```
 
 - **Profesor.** `incidencias.id_profesor` apunta a `usuarios.id`. Un profesor puede tener varias incidencias asociadas.
