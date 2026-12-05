@@ -31,6 +31,8 @@ if ($usuario && password_verify($password, $usuario["password"])){
         header("Location: ../vista/dashboard_tecnico.php");
     }elseif($usuario['rol'] === "profesor"){
         header("Location: ../vista/dashboard_profesor.php");
+    } elseif ($usuario["rol"] === "admin") {
+        header("Location: ../vista/dashboard_admin.php");
     }
     exit;
 }else {
