@@ -32,7 +32,7 @@ Aplicación web centralizada diseñada para registrar y resolver incidencias inf
 
 ## Diseño de la base de datos
 
-El gestor usa las tablas `usuarios` e `incidencias`. El archivo [schema.sql](app_prueba/database/schema.sql) crea ambas tablas en una base MySQL vacía. El [diagrama y esquema de la primera versión](doc/base-de-datos.md) incluyen la ubicación y el registro de la resolución.
+El gestor usa las tablas `usuarios` e `incidencias`. El archivo [schema.sql](app_prueba/database/schema.sql) crea ambas tablas en una base MySQL vacía. El [diagrama y esquema de la primera versión](doc/base-de-datos/base-de-datos.md) incluyen la ubicación y el registro de la resolución.
 
 ```mermaid
 erDiagram

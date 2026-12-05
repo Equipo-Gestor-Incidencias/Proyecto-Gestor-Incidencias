@@ -2,7 +2,7 @@
 
 ![Diagrama de las tablas usuarios e incidencias de TicketDesk](diagrama-base-de-datos.png)
 
-[Esquema SQL de la primera versión](../app_prueba/database/schema-v1.sql)
+[Esquema SQL de la primera versión](../../app_prueba/database/schema-v1.sql)
 
 La tabla `usuarios` guarda las cuentas de los tres roles. La tabla `incidencias` guarda los avisos. `id_profesor` e `id_tecnico` apuntan a `usuarios.id`. Un usuario puede estar asociado a varios avisos y cada aviso admite como máximo un profesor y un técnico. El técnico puede quedar vacío mientras el aviso esté sin asignar.
 
@@ -21,8 +21,8 @@ Para resolver un aviso, el esquema exige un arreglo escrito y una de dos opcione
 
 | Archivo | Uso |
 |---|---|
-| [schema.sql](../app_prueba/database/schema.sql) | Esquema compatible con el código actual. |
-| [schema-v1.sql](../app_prueba/database/schema-v1.sql) | Esquema nuevo para una base vacía, con los requisitos de la primera versión. |
-| [001_add_admin_role.sql](../app_prueba/database/migrations/001_add_admin_role.sql) | Habilita el rol administrador en una base anterior que ya tiene las tablas. |
+| [schema.sql](../../app_prueba/database/schema.sql) | Esquema compatible con el código actual. |
+| [schema-v1.sql](../../app_prueba/database/schema-v1.sql) | Esquema nuevo para una base vacía, con los requisitos de la primera versión. |
+| [001_add_admin_role.sql](../../app_prueba/database/migrations/001_add_admin_role.sql) | Habilita el rol administrador en una base anterior que ya tiene las tablas. |
 
 Antes de usar el esquema nuevo con la aplicación, el formulario y el proceso de guardado de PHP deben enviar la ubicación. Si se incorporan los cambios a una base con incidencias existentes, hará falta una migración que conserve los avisos y determine su ubicación.
