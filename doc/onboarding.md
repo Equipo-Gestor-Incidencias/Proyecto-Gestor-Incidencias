@@ -28,7 +28,7 @@ Sigue la [guía de instalación](instalacion.md) para arrancar Laragon, preparar
 2. Entra como técnico y comprueba que aparece el aviso.
 3. Cambia su estado a **En proceso** y comprueba que el cambio sigue visible al recargar la página.
 
-Este ejercicio comprueba el recorrido básico que ya existe. Consulta el [registro de pruebas](pruebas.md) para ver en qué entorno se ejecutó cada comprobación y cuáles quedan pendientes.
+Este ejercicio comprueba el recorrido básico que ya existe. Consulta el [registro de pruebas](pruebas/pruebas.md) para ver en qué entorno se ejecutó cada comprobación y cuáles quedan pendientes.
 
 ## Próxima tarea y mejoras posteriores
 
@@ -40,4 +40,4 @@ Este ejercicio comprueba el recorrido básico que ya existe. Consulta el [regist
 | Filtro por prioridad | Permite ver, por ejemplo, solo los avisos críticos. |
 | Más acciones de administración | Amplía el panel cuando el equipo decida qué tareas necesita además del alta de cuentas. |
 
-Para profundizar, consulta [Funcionamiento](funcionamiento.md) y [Base de datos](base-de-datos.md).
+Para profundizar, consulta [Funcionamiento](funcionamiento.md) y [Base de datos](base-de-datos/base-de-datos.md).
