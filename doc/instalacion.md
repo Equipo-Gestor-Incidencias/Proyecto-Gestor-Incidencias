@@ -7,4 +7,4 @@
 
 El esquema crea las tablas vacías. Para iniciar sesión, la tabla `usuarios` necesita una cuenta con un rol válido y una contraseña almacenada como hash generado con `password_hash()`. Cada equipo puede preparar sus propias cuentas de prueba.
 
-Si ya tienes una base creada antes de añadir el rol administrador, consulta la [migración](base-de-datos.md#actualizar-una-base-existente).
+Si ya tienes una base creada antes de añadir el rol administrador, consulta la [migración](base-de-datos/base-de-datos.md#actualizar-una-base-existente).
