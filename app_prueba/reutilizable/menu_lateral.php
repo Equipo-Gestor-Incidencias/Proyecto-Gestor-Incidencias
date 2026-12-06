@@ -1,4 +1,8 @@
+
+
 <!-- menu_lateral.php -->
+
+
 <aside class="sidebar">
 
     <h3>Menú Principal</h3>
@@ -16,7 +20,7 @@
             <?php if (isset($_SESSION['rol']) && $_SESSION['rol'] == 'tecnico'): ?>
                 <li><a href="dashboard_tecnico.php">Inicio</a></li>
                 <li><a href="nueva_incidencia.php">Crear Incidencia</a></li>
-                <li><a href="dashboard_tecnico.php">Gestión Global</a></li>
+                <li><a href="dashboard_tecnico.php">Todas las incidencias</a></li>
                 <li><a href="listado_incidencias.php?estado=resuelta">Incidencias resueltas</a></li>
                 <li><a href="listado_incidencias.php?estado=en_proceso">Incidencias en proceso</a></li>
             <?php endif; ?>
