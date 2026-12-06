@@ -20,7 +20,7 @@ if (!$id || !in_array($estado, $estados_permitidos, true)){
 
 //conexion a base de datos
 require_once "conexion_bd.php";
-$id_tecnico = $_SESSION["id usuario"] ?? null;
+$id_tecnico = $_SESSION["id_usuario"] ?? null;
 
 //consulta preparada
 $sql = "UPDATE incidencias

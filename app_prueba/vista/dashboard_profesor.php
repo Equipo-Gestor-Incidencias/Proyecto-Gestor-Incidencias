@@ -40,7 +40,7 @@ $incidenciasResueltas = $stmtResueltos->fetchAll();
     <link rel="stylesheet" href="../css/estilos.css">
 </head>
 <body class="areas">
-    <header class="header"><?php include("../reutilizable/header.php"); ?></header>
+    <?php include("../reutilizable/header.php"); ?>
     <aside class="aside"><?php include("../reutilizable/menu_lateral.php"); ?></aside>
     <main class="main">
         <div class="contenedor_ticket_activos">
@@ -50,14 +50,7 @@ $incidenciasResueltas = $stmtResueltos->fetchAll();
         <div class="bloque-tabla" style="margin-bottom: 40px;">
             <table class="tabla">
                 <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>DETALLE</th>
-                        <th>UBICACIÓN</th>
-                        <th>PRIORIDAD</th>
-                        <th>ESTADO</th>
-                        <th>FECHA</th>
-                    </tr>
+                    <tr><th>id</th><th>DETALLE</th><th>PRIORIDAD</th><th>ESTADO</th><th>FECHA DE CREACION</th></tr>
                 </thead>
                 <tbody>
                     <?php if (empty($incidenciasActivas)): ?>

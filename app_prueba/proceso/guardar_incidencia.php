@@ -1,8 +1,8 @@
 <?php
 session_start();
 
-// 1) Comprobar que el usuario esté logueado y que venga por POST
-if (!isset($_SESSION["rol"]) || $_SERVER["REQUEST_METHOD"] !== "POST") {
+// 1) comprobar que el usuario esté logueado y que venga por POST
+if (!in_array($_SESSION["rol"] ?? null, ["profesor", "tecnico"], true) || $_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: ../vista/index.php");
     exit;
 }
@@ -12,6 +12,7 @@ $asunto      = trim($_POST["asunto"] ?? "");
 $ubicacion   = trim($_POST["ubicacion"] ?? "");
 $descripcion = trim($_POST["descripcion"] ?? "");
 $prioridad   = trim($_POST["prioridad"] ?? "");
+$ubicacion = trim(is_string($_POST["ubicacion"] ?? null) ? $_POST["ubicacion"] : "");
 
 $rol        = $_SESSION["rol"];
 $id_usuario = $_SESSION["id_usuario"] ?? null;
@@ -30,7 +31,25 @@ if ($asunto === "" || $ubicacion === "" || $descripcion === "" || $prioridad ===
     exit;
 }
 
-// 3) Conectar a la base de datos con PDO y ejecutar el INSERT con ubicación
+
+if ($ubicacion === "" || mb_strlen($ubicacion, "UTF-8") > 150) {
+    $_SESSION["borrador_incidencia"] = [
+        "asunto" => $asunto,
+        "descripcion" => $descripcion,
+        "prioridad" => $prioridad
+    ];
+    header("Location: ../vista/nueva_incidencia.php?error=ubicacion_invalida");
+    exit;
+}
+
+$prioridades_validas = ["baja", "media", "alta" ,"critica"];
+if (!in_array($prioridad, $prioridades_validas, true)){
+    header("Location: ../vista/nueva_incidencia.php?error=prioridad_invalida");
+    exit;
+}
+
+
+// 3) conectar a la base de datos con PDO y ejecutar un INSERT usando consultas preparadas
 require_once "conexion_bd.php";
 
 $sql = "INSERT INTO incidencias (id_profesor, id_tecnico, asunto, descripcion, ubicacion, prioridad)

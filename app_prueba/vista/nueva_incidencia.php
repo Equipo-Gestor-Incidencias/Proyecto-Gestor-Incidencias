@@ -98,7 +98,7 @@ unset($_SESSION['borrador_incidencia']);
 </head>
 
 <body class="areas">
-    <header class="header"><?php include("../reutilizable/header.php"); ?></header>
+   <?php include("../reutilizable/header.php"); ?>
     <aside class="aside"><?php include("../reutilizable/menu_lateral.php"); ?></aside>
 
     <main class="main">

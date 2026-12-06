@@ -71,7 +71,7 @@ $totalCriticos = $pdo->query($sqlCriticos)->fetchColumn();
 </head>
 
 <body class="areas">
-    <header class="header"><?php include("../reutilizable/header.php"); ?></header>
+     <?php include("../reutilizable/header.php"); ?>
     <aside class="aside"><?php include("../reutilizable/menu_lateral.php"); ?></aside>
 
 
@@ -107,7 +107,7 @@ $totalCriticos = $pdo->query($sqlCriticos)->fetchColumn();
             <hr>
             <section>
                 <div class="ticket-recientes">
-                    <h2>Mis Tickets Recientes</h2>
+                    <h2>Tickets Recientes</h2>
                     <form method="GET" action="" class="caja-opcion">
                         <select name="ordenar" onchange="this.form.submit()">
                             <option value="">ORDENAR POR</option>
@@ -128,6 +128,7 @@ $totalCriticos = $pdo->query($sqlCriticos)->fetchColumn();
                                 <th>Prioridad</th>
                                 <th>Estado</th>
                                 <th>Fecha de creacion</th>
+                                <th>Actualizar Estado</th>
                             </tr>
                         </thead>
                         <tbody>
