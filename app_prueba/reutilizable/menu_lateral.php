@@ -1,15 +1,14 @@
 <!-- menu_lateral.php -->
 <aside class="sidebar">
-
-    <h3>Menú Principal</h3>
-
     <div>
+        <h3>Menú Principal</h3>
         <ul>
+            <li><a href="dashboard_profesor.php">Inicio</a></li>
+
             <!-- Si el usuario logueado es profesor -->
             <?php if (isset($_SESSION['rol']) && $_SESSION['rol'] == 'profesor'): ?>
-                <li><a href="dashboard_profesor.php">Inicio</a></li>
                 <li><a href="nueva_incidencia.php">Crear Incidencia</a></li>
-                <li><a href="mis_incidencias.php">Mis incidencias</a></li>
+                <li><a href="dashboard_profesor.php">Mis incidencias</a></li>
             <?php endif; ?>
 
             <!-- Si el usuario logueado es técnico -->

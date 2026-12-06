@@ -32,7 +32,7 @@ switch ($ordenar) {
 
 
 //consultas para la tabla de incidencias
-$sql = "SELECT id, asunto, prioridad, estado, fecha_creacion 
+$sql = "SELECT id, asunto, ubicacion, prioridad, estado, fecha_creacion 
         FROM incidencias
         ORDER BY $orderBy
         LIMIT 7";
@@ -124,6 +124,7 @@ $totalCriticos = $pdo->query($sqlCriticos)->fetchColumn();
                             <tr>
                                 <th>ID tickets</th>
                                 <th>Asunto</th>
+                                <th>Ubicación</th>
                                 <th>Prioridad</th>
                                 <th>Estado</th>
                                 <th>Fecha de creacion</th>
@@ -135,6 +136,7 @@ $totalCriticos = $pdo->query($sqlCriticos)->fetchColumn();
                                 <tr>
                                     <td><?= htmlspecialchars($incidencia['id']) ?></td>
                                     <td><?= htmlspecialchars($incidencia['asunto']) ?></td>
+                                    <td><?= htmlspecialchars($incidencia['ubicacion'] ?? 'Sin especificar') ?></td>
                                     <td><?= htmlspecialchars($incidencia['prioridad']) ?></td>
                                     <td><?= htmlspecialchars($incidencia['estado']) ?></td>
                                     <td><?= htmlspecialchars($incidencia['fecha_creacion']) ?></td>

@@ -7,8 +7,9 @@ if (!in_array($_SESSION["rol"] ?? null, ["profesor", "tecnico"], true) || $_SERV
     exit;
 }
 
-// 2) recoger y validar los datos que llegan por POST desde el formulario
+// 2) Recoger y validar los datos que llegan por POST desde el formulario
 $asunto      = trim($_POST["asunto"] ?? "");
+$ubicacion   = trim($_POST["ubicacion"] ?? "");
 $descripcion = trim($_POST["descripcion"] ?? "");
 $prioridad   = trim($_POST["prioridad"] ?? "");
 $ubicacion = trim(is_string($_POST["ubicacion"] ?? null) ? $_POST["ubicacion"] : "");
@@ -19,12 +20,14 @@ $id_usuario = $_SESSION["id_usuario"] ?? null;
 $id_profesor = ($rol === "profesor") ? ($_SESSION["id_profesor"] ?? $id_usuario) : null;
 $id_tecnico  = ($rol === "tecnico")  ? ($_SESSION["id_tecnico"] ?? $id_usuario)  : null;
 
-if ($asunto === "" || $descripcion === "" || $prioridad === "") {
-    if ($rol === "tecnico") {
-        header("Location: ../vista/dashboard_tecnico.php?error=campos_vacios");
-    } else {
-        header("Location: ../vista/dashboard_profesor.php?error=campos_vacios");
-    }
+if ($asunto === "" || $ubicacion === "" || $descripcion === "" || $prioridad === "") {
+    $_SESSION["borrador_incidencia"] = [
+        "asunto"      => $asunto,
+        "ubicacion"   => $ubicacion,
+        "descripcion" => $descripcion,
+        "prioridad"   => $prioridad
+    ];
+    header("Location: ../vista/nueva_incidencia.php?error=campos_vacios");
     exit;
 }
 
@@ -62,7 +65,9 @@ $stmt->execute([
     ":prioridad"   => $prioridad
 ]);
 
-// 4) redirigir según el rol
+unset($_SESSION["borrador_incidencia"]);
+
+// 4) Redirigir según el rol
 if ($rol === "tecnico") {
     header("Location: ../vista/dashboard_tecnico.php?incidencia=guardada");
 } else {
