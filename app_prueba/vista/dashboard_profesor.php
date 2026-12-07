@@ -43,78 +43,80 @@ $incidenciasResueltas = $stmtResueltos->fetchAll();
     <?php include("../reutilizable/header.php"); ?>
     <aside class="aside"><?php include("../reutilizable/menu_lateral.php"); ?></aside>
     <main class="main">
-        <div class="contenedor_ticket_activos">
-            <h1>Mis tickets activos</h1>
-            <a class="boton_nueva_incidencia" href="nueva_incidencia.php">Nueva incidencia</a>
-        </div>
-        <div class="bloque-tabla" style="margin-bottom: 40px;">
-            <table class="tabla">
-                <thead>
-                    <tr><th>id</th><th>DETALLE</th><th>UBICACION</th><th>PRIORIDAD</th><th>ESTADO</th><th>FECHA DE CREACION</th></tr>
-                </thead>
-                <tbody>
-                    <?php if (empty($incidenciasActivas)): ?>
-                        <tr>
-                            <td colspan="6" style="text-align: center;">No tienes incidencias activas actualmente.</td>
-                        </tr>
-                    <?php else: ?>
-                        <?php foreach ($incidenciasActivas as $incidencia): ?>
+        <div class="contenido-panel-profesor">
+            <div class="contenedor_ticket_activos">
+                <h2>Mis tickets activos</h2>
+                <a class="boton_nueva_incidencia boton" href="nueva_incidencia.php">Nueva incidencia</a>
+            </div>
+            <div class="bloque-tabla" style="margin-bottom: 40px;">
+                <table class="tabla">
+                    <thead>
+                        <tr><th>id</th><th>DETALLE</th><th>UBICACION</th><th>PRIORIDAD</th><th>ESTADO</th><th>FECHA DE CREACION</th></tr>
+                    </thead>
+                    <tbody>
+                        <?php if (empty($incidenciasActivas)): ?>
                             <tr>
-                                <td><?= htmlspecialchars($incidencia['id']) ?></td>
-                                <td><?= htmlspecialchars($incidencia['asunto']) ?></td>
-                                <td><?= htmlspecialchars($incidencia['ubicacion'] ?? 'Sin especificar') ?></td>
-                                <td><?= htmlspecialchars($incidencia['prioridad']) ?></td>
-                                <td><?= htmlspecialchars($incidencia['estado']) ?></td>
-                                <td><?= htmlspecialchars($incidencia['fecha_creacion']) ?></td>
+                                <td colspan="6" style="text-align: center;">No tienes incidencias activas actualmente.</td>
                             </tr>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-                </tbody>
-            </table>
-        </div>
+                        <?php else: ?>
+                            <?php foreach ($incidenciasActivas as $incidencia): ?>
+                                <tr>
+                                    <td><?= htmlspecialchars($incidencia['id']) ?></td>
+                                    <td><?= htmlspecialchars($incidencia['asunto']) ?></td>
+                                    <td><?= htmlspecialchars($incidencia['ubicacion'] ?? 'Sin especificar') ?></td>
+                                    <td><?= htmlspecialchars($incidencia['prioridad']) ?></td>
+                                    <td><?= htmlspecialchars($incidencia['estado']) ?></td>
+                                    <td><?= htmlspecialchars($incidencia['fecha_creacion']) ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
 
-        <div class="contenedor_ticket_activos">
-            <h2>Mis tickets resueltos</h2>
-        </div>
-        <div class="bloque-tabla">
-            <table class="tabla">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>DETALLE</th>
-                        <th>UBICACIÓN</th>
-                        <th>ARREGLO REALIZADO</th>
-                        <th>MATERIALES</th>
-                        <th>FECHA</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if (empty($incidenciasResueltas)): ?>
+            <div class="contenedor_ticket_activos">
+                <h2>Mis tickets resueltos</h2>
+            </div>
+            <div class="bloque-tabla">
+                <table class="tabla">
+                    <thead>
                         <tr>
-                            <td colspan="6" style="text-align: center;">Aún no tienes incidencias resueltas.</td>
+                            <th>ID</th>
+                            <th>DETALLE</th>
+                            <th>UBICACIÓN</th>
+                            <th>ARREGLO REALIZADO</th>
+                            <th>MATERIALES</th>
+                            <th>FECHA</th>
                         </tr>
-                    <?php else: ?>
-                        <?php foreach ($incidenciasResueltas as $resuelta): ?>
+                    </thead>
+                    <tbody>
+                        <?php if (empty($incidenciasResueltas)): ?>
                             <tr>
-                                <td><?= htmlspecialchars($resuelta['id']) ?></td>
-                                <td><?= htmlspecialchars($resuelta['asunto']) ?></td>
-                                <td><?= htmlspecialchars($resuelta['ubicacion'] ?? 'Sin especificar') ?></td>
-                                <td><?= htmlspecialchars($resuelta['arreglo_realizado'] ?? 'Pendiente de detalle') ?></td>
-                                <td>
-                                    <?php
-                                    if (!empty($resuelta['sin_materiales'])) {
-                                        echo "Sin materiales";
-                                    } else {
-                                        echo htmlspecialchars($resuelta['materiales_utilizados'] ?? 'No especificado');
-                                    }
-                                    ?>
-                                </td>
-                                <td><?= htmlspecialchars($resuelta['fecha_creacion']) ?></td>
+                                <td colspan="6" style="text-align: center;">Aún no tienes incidencias resueltas.</td>
                             </tr>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-                </tbody>
-            </table>
+                        <?php else: ?>
+                            <?php foreach ($incidenciasResueltas as $resuelta): ?>
+                                <tr>
+                                    <td><?= htmlspecialchars($resuelta['id']) ?></td>
+                                    <td><?= htmlspecialchars($resuelta['asunto']) ?></td>
+                                    <td><?= htmlspecialchars($resuelta['ubicacion'] ?? 'Sin especificar') ?></td>
+                                    <td><?= htmlspecialchars($resuelta['arreglo_realizado'] ?? 'Pendiente de detalle') ?></td>
+                                    <td>
+                                        <?php
+                                        if (!empty($resuelta['sin_materiales'])) {
+                                            echo "Sin materiales";
+                                        } else {
+                                            echo htmlspecialchars($resuelta['materiales_utilizados'] ?? 'No especificado');
+                                        }
+                                        ?>
+                                    </td>
+                                    <td><?= htmlspecialchars($resuelta['fecha_creacion']) ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </main>
     <footer class="footer"><?php include("../reutilizable/footer.php"); ?></footer>

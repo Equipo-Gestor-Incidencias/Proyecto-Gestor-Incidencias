@@ -52,49 +52,6 @@ unset($_SESSION['borrador_incidencia']);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nueva Incidencia</title>
     <link rel="stylesheet" href="../css/estilos.css">
-    <style>
-        .layout-incidencia {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 30px;
-            justify-content: center;
-            align-items: flex-start;
-            margin-top: 20px;
-        }
-        .panel-avisos-ubicacion {
-            flex: 1 1 360px;
-            max-width: 500px;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-        }
-        .alerta-duplicado {
-            background: #fef3c7;
-            border-left: 4px solid #f59e0b;
-            color: #92400e;
-            padding: 10px 12px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-            font-size: 0.95rem;
-        }
-        .sin-duplicados {
-            background: #ecfdf5;
-            border-left: 4px solid #10b981;
-            color: #065f46;
-            padding: 10px 12px;
-            border-radius: 6px;
-            font-size: 0.95rem;
-        }
-        .tarjeta-aviso {
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 10px;
-            background: #f8fafc;
-        }
-    </style>
 </head>
 
 <body class="areas">
@@ -110,7 +67,7 @@ unset($_SESSION['borrador_incidencia']);
 
         <div class="layout-incidencia">
             <!-- Columna izquierda: Formulario -->
-            <div class="contenedor_nueva_incidencia" style="margin: 0;">
+            <div class="contenedor_nueva_incidencia">
                 <form class="form_incidencia" method="POST" action="../proceso/guardar_incidencia.php">
                     <label class="label_incidencia" for="ubicacion">Ubicación</label>
                     <select name="ubicacion" id="ubicacion" required>
@@ -138,7 +95,7 @@ unset($_SESSION['borrador_incidencia']);
                     <label class="label_incidencia" for="descripcion">Descripción detallada</label>
                     <textarea rows="8" cols="45" name="descripcion" id="descripcion" required placeholder="Descripción de la incidencia"><?= htmlspecialchars($borrador['descripcion'] ?? '') ?></textarea>
 
-                    <button class="enviar" type="submit">Enviar</button>
+                    <button class="enviar boton" type="submit">Enviar</button>
                 </form>
             </div>
 

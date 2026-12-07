@@ -148,7 +148,7 @@ $totalCriticos = $pdo->query($sqlCriticos)->fetchColumn();
                                             <option value="en_proceso" <?= $incidencia['estado'] === 'en_proceso' ? 'selected' : '' ?>>en_proceso</option>
                                             <option value="resuelta" <?= $incidencia['estado'] === 'resuelta' ? 'selected' : '' ?>>resuelta</option>
                                         </select>
-                                        <button type="submit">Guardar</button>
+                                        <button class="boton" type="submit">Guardar</button>
                                         </form>
                                     </td>
                                 </tr>

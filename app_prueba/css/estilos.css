@@ -1,3 +1,23 @@
+/* 1. Estilos generales */
+:root {
+    --fondo: #7ba4a3;
+    --cabecera: #356866;
+    --acento: #285a57;
+    --acento-oscuro: #1d4644;
+    --lienzo: #c9ded0;
+    --menu: #d3e2e4;
+    --superficie: #f7fbfa;
+    --superficie-suave: #e8f2ef;
+    --texto: #183432;
+    --texto-secundario: #45605d;
+    --borde: #a1bbb5;
+    --borde-campo: #6f9289;
+    --radio: 16px;
+    --sombra: 0 8px 24px rgb(23 61 57 / 10%);
+    --espacio-panel: clamp(1rem, 3vw, 2.5rem);
+    --ancho-panel: 1200px;
+}
+
 *,
 *::before,
 *::after {
@@ -5,54 +25,49 @@
 }
 
 body {
-    width: 100%;
     min-height: 100vh;
     margin: 0;
-    overflow-x: clip;
-    background-color: rgb(123, 164, 163);
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: 'Segoe UI', 'Lucida Sans', sans-serif;
+    line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 0.75rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+h1 {
+    font-size: clamp(1.55rem, 3vw, 2.2rem);
+}
+
+h2 {
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+}
+
+h3 {
+    font-size: 1rem;
 }
 
 a {
-    text-decoration: none;
+    color: var(--acento-oscuro);
+    text-underline-offset: 0.2em;
 }
 
-ul,
-ol {
-    list-style: none;
+:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
 }
 
-.areas > header,
-.areas > aside,
-.areas > main,
-.areas > footer {
-    min-width: 0;
-    min-height: 0;
-}
-
-.formulario {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    /* Centra horizontalmente */
-    align-items: center;
-    /* Centra verticalmente */
-    min-height: 100vh;
-}
-
-.contenedor-formulario {
-    border: 1px solid black;
-    border-radius: 30px;
-    background-color: antiquewhite;
-    padding: 20px;
-}
-
-/*-----------------------------------------------------------------------------------------------*/
-/* Base móvil: 1 columna apilada */
+/* 2. Estructura compartida de la aplicación */
 .areas {
     display: grid;
     min-height: 100vh;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto 1fr auto;
     grid-template-areas:
         "header"
@@ -61,316 +76,402 @@ ol {
         "footer";
 }
 
-/*----------------------------------------    HEADER   ------------------------------------------------------*/
-
-
-.areas > header {
+body > header {
     grid-area: header;
-    border: 5px solid black;
-   
+    padding: 1.1rem var(--espacio-panel);
+    background: var(--cabecera);
+    color: white;
+    border-bottom: 1px solid var(--acento);
 }
 
-.areas > header .header {
+.header {
     display: flex;
-    flex-direction: column;
-    gap: 1px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.navegador {
+    font-size: 0.9rem;
 }
 
 .navegador a {
+    display: inline-block;
+    padding: 0.25rem;
     color: white;
+    font-weight: 600;
+    text-decoration: none;
 }
 
-/*------------------------------------------    ASIDE     ------------------------------------------------------------*/
+.navegador a:hover {
+    text-decoration: underline;
+}
+
+.navegador a:focus-visible {
+    outline-color: white;
+}
+
 .areas > aside {
-    padding: 1rem;
     grid-area: aside;
-    border: 1px solid black;
-    background-color: #cbd5e1;
-
-}
-
-.sidebar a {
-    color: green;
-    font-weight: 700;
-}
-
-.sidebar li {
-    padding: 10px;
-    list-style: none;
+    padding: 1rem;
+    background: var(--menu);
+    border-bottom: 1px solid var(--borde);
 }
 
 .sidebar {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.6rem 1rem;
 }
 
-/*------------------------------------------        MAIN         -------------------------------------------------------*/
-.areas > main {
-    padding: 1rem;
-    grid-area: main;
-    border: 1px solid black;
-    background-color: rgba(239, 251, 229, 0.71);
-
-}
-/*---------------------------------------- LISTADO DE INCIDENCIAS------------------------------------------------------*/
-
-.centrar{
-    text-align: center;
+.sidebar h3 {
+    margin: 0 0 0.25rem;
 }
 
-
-
-.bloque-tabla-incidencias {
+.sidebar ul {
     display: flex;
-    flex-direction: column;
-    gap: 5px;
-    width: 90%;
-    overflow-x: auto;
-    border: 1px solid black;
-    border-radius: 20px;
-    padding: 1rem;
-    margin: 2rem;
-    margin-top: 3rem;
-    background-color: aliceblue;
-
+    flex-wrap: wrap;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
+.sidebar a {
+    display: block;
+    padding: 0.4rem 0.55rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.sidebar a:hover,
+.sidebar a:focus-visible {
+    background: var(--superficie);
+}
+
+body > main {
+    grid-area: main;
+    min-width: 0;
+    padding: var(--espacio-panel);
+    background: var(--lienzo);
+}
+
+.areas > footer {
+    grid-area: footer;
+    padding: 0.65rem var(--espacio-panel);
+    border-top: 1px solid var(--borde);
+    font-size: 0.85rem;
+}
+
+.areas > footer p {
+    margin: 0;
+}
+
+main hr {
+    width: 100%;
+    margin: 1.5rem 0;
+    border: 0;
+    border-top: 1px solid var(--borde);
+}
+
+/* 3. Componentes compartidos */
+.boton {
+    display: inline-flex;
+    min-height: 2.65rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--acento);
+    color: white;
+    font: inherit;
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: var(--acento-oscuro);
+}
+
+input:not([type="hidden"]),
+select,
+textarea {
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--borde-campo);
+    border-radius: 10px;
+    background: white;
+    color: var(--texto);
+    font: inherit;
+}
+
+textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.bloque-tabla,
+.bloque-tabla-incidencias {
+    min-width: 0;
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+}
+
+.tabla,
 .tabla-incidencias {
     width: 100%;
+    min-width: 38rem;
     border-collapse: collapse;
-}
-
-.tabla-incidencias th,
-.tabla-incidencias td {
-    padding: 10px 12px;
-    text-align: left;
-    border: none;
-    /* Quita cualquier borde previo */
-    border-bottom: 1px solid #cbd5e1;
-    /* Solo línea abajo */
-}
-
-.tabla-incidencias th {
-    border-bottom: 2px solid #94a3b8;
-    /* Línea de abajo un poco más marcada en la cabecera */
-}
-
-
-
-
-
-
-
-/*-------------------------------------    DASHBOARD TECNICO   --------------------------------------------------------*/
-.contenedor-tecnico {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-
-.tarjetas {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    padding-bottom: 2rem;
-}
-
-.tarjeta {
-    flex: 1 1 160px; /* En vez de width: 120px fijo, se adapta mejor */
-    min-width: 0;
-    background-color: white;
-    border: 1px solid black;
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 1.25rem;
-}
-
-.tarjeta h3 {
-    font-weight: bold;
-    font-size: 20px;
-    text-align: center;
-    color: green;
-}
-
-.tarjeta p {
-    font-size: 30px;
-    color: hsl(90, 1%, 51%);
-    padding: 5px;
-    text-align: center;
-    font-weight: bold;
-}
-
-.ticket-recientes {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.bloque-tabla {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    width: 100%;
-    overflow-x: auto;
-    border: 1px solid black;
-    border-radius: 20px;
-    padding: 1rem;
-
-}
-
-.tabla {
-    width: 100%;
-    border-collapse: collapse;
+    font-size: 0.92rem;
 }
 
 .tabla th,
-.tabla td {
-    padding: 10px 12px;
+.tabla td,
+.tabla-incidencias th,
+.tabla-incidencias td {
+    padding: 0.8rem 1rem;
     text-align: left;
-    border: none;
-    /* Quita cualquier borde previo */
-    border-bottom: 1px solid #cbd5e1;
-    /* Solo línea abajo */
+    vertical-align: middle;
 }
 
-.tabla th {
-    border-bottom: 2px solid #94a3b8;
-    /* Línea de abajo un poco más marcada en la cabecera */
+.tabla th,
+.tabla-incidencias th {
+    background: var(--superficie-suave);
+    border-bottom: 1px solid var(--borde);
+    color: var(--acento-oscuro);
+    font-size: 0.8rem;
+    letter-spacing: 0.025em;
 }
 
-/*--------------------------------------   DASHBOARD PROFESOR  ----------------------------------*/
-.boton_nueva_incidencia {
-    border: 2px solid black;
-    border-radius: 20px;
-    margin: 1rem;
-    padding: 1rem;
-    font-size: medium;
-    color: white;
-    font-weight: bold;
-    border-bottom: 3px;
-    background-color: #94a3b8;
+.tabla tbody tr + tr,
+.tabla-incidencias tbody tr + tr {
+    border-top: 1px solid var(--borde);
 }
 
+.tabla tbody tr:hover,
+.tabla tbody tr:focus-within,
+.tabla-incidencias tbody tr:hover {
+    background: var(--superficie-suave);
+}
+
+.tabla td form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* 4. Inicio de sesión */
+.formulario {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 1.25rem;
+    background: linear-gradient(145deg, var(--fondo), var(--cabecera));
+}
+
+.contenedor-formulario,
+.contenedor_nueva_incidencia,
+.panel-avisos-ubicacion {
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+}
+
+.contenedor-formulario {
+    width: min(100%, 28rem);
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+.contenedor-formulario h1 {
+    margin-bottom: 1.5rem;
+}
+
+.contenedor-formulario form {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.contenedor-formulario form br {
+    display: none;
+}
+
+.contenedor-formulario label,
+.label_incidencia {
+    font-weight: 650;
+}
+
+.contenedor-formulario .boton {
+    margin-top: 0.6rem;
+}
+
+/* 5. Panel técnico */
+.contenedor-tecnico,
+.contenido-panel-profesor,
+.bloque-tabla-incidencias {
+    max-width: var(--ancho-panel);
+    margin-inline: auto;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 1rem;
+}
+
+.tarjeta {
+    display: grid;
+    align-content: space-between;
+    gap: 0.65rem;
+    min-width: 0;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--borde);
+    border-top: 3px solid var(--cabecera);
+    border-radius: var(--radio);
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+}
+
+.tarjeta h3,
+.tarjeta p {
+    margin: 0;
+}
+
+.tarjeta h3 {
+    color: var(--texto-secundario);
+}
+
+.tarjeta p {
+    color: var(--acento);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+/* 6. Panel del profesor */
+.ticket-recientes,
 .contenedor_ticket_activos {
     display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    margin: 2rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1rem;
 }
 
-/*(el estilo de la tabla es el mismo que el estilo de la tabla del tecnico)*/
+.ticket-recientes h2,
+.contenedor_ticket_activos h2 {
+    margin: 0;
+}
 
-/*----------------------------------------- NUEVA INCIDENCIA ------------------------------------*/
-.contenedor_nueva_incidencia {
-    border: 1px solid black;
-    border-radius: 20px;
-    background-color: #94a3b8;
-    max-width: 900px;
-    width: 100%;
-    margin: 20px auto;
-    padding: 1rem;
+/* 7. Nueva incidencia */
+.layout-incidencia {
+    display: grid;
+    align-items: start;
+    gap: 1rem;
+    max-width: var(--ancho-panel);
+    margin: 1.5rem auto 0;
 }
 
 .form_incidencia {
-    display: flex;
-    flex-direction: column;
-    padding: 1rem;
+    display: grid;
+    gap: 0.7rem;
 }
 
-.label_incidencia {
-    text-align: center;
-    padding: 1rem;
+.form_incidencia label:not(:first-child) {
+    margin-top: 0.35rem;
 }
 
 .enviar {
-    border: 2px solid black;
-    border-radius: 20px;
-    padding: 1rem;
-    margin: 0.5rem;
+    justify-self: start;
+    margin-top: 0.5rem;
 }
 
-input,
-select,
-textarea {
-    border: 2px solid black;
-    border-radius: 20px;
-    margin: 0.5rem;
-    padding: 0.5rem;
+.panel-avisos-ubicacion p {
+    margin: 0;
 }
 
-/*---------------------------------------- FOOTER------------------------------------------------*/
-.areas > footer {
-    grid-area: footer;
-    border: 1px solid black;
-    padding: 1rem;
+.alerta-duplicado,
+.sin-duplicados,
+.tarjeta-aviso {
+    padding: 0.75rem;
+    border-radius: 10px;
 }
 
-/*---------------------------------------- MEDIA QUERIES ----------------------------------------*/
-@media (min-width: 768px) {
-   
+.alerta-duplicado {
+    margin-bottom: 0.75rem;
+    border-left: 4px solid #a9641a;
+    background: #faedce;
+    color: #693908;
+}
 
-    /* Escritorio: 2 columnas (aside a la izquierda y main a la derecha) */
+.sin-duplicados {
+    border-left: 4px solid var(--acento);
+    background: var(--superficie-suave);
+    color: var(--acento-oscuro);
+}
+
+.tarjeta-aviso {
+    margin-top: 0.5rem;
+    border: 1px solid var(--borde);
+    background: white;
+    overflow-wrap: anywhere;
+}
+
+/* 8. Listado de incidencias */
+.centrar {
+    text-align: center;
+}
+
+.bloque-tabla-incidencias {
+    margin-top: 1.5rem;
+}
+
+/* 9. Adaptación a pantallas grandes */
+@media (min-width: 48rem) {
     .areas {
-        height: 100vh;
-        overflow: hidden;
-        grid-template-columns: 220px 1fr;
-        /* Columna izquierda (aside) y resto (main) */
+        grid-template-columns: clamp(12rem, 19vw, 15rem) minmax(0, 1fr);
         grid-template-rows: auto 1fr auto;
         grid-template-areas:
             "header header"
-            "aside  main"
+            "aside main"
             "footer footer";
     }
 
-    /*------------------------------------ HEADER (ESCRITORIO) ----------------------------------*/
-    .areas > header {
-        padding: 2rem;
-    }
-
-    .areas > header .header {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0;
-    }
-
-    /*------------------------------------- ASIDE (ESCRITORIO) ----------------------------------*/
     .areas > aside {
-        padding: 2rem;
+        padding: 1.25rem;
+        border-right: 1px solid var(--borde);
+        border-bottom: 0;
     }
 
-    /*-------------------------------------- MAIN (ESCRITORIO) ----------------------------------*/
-    .areas > main {
-        padding: 2rem;
-        grid-area: main;
-        border: 1px solid black;
-        background-color: rgba(239, 251, 229, 0.71);
-        overflow-y: auto;
-        min-height: 0;
+    .sidebar,
+    .sidebar ul {
+        flex-direction: column;
+        align-items: stretch;
     }
+}
 
-    /*------------------------------- DASHBOARD TECNICO (ESCRITORIO) ------------------------------*/
-    .tarjetas {
-        padding-bottom: 3rem;
-    }
-
-    .tarjeta {
-        padding: 1rem;
-    }
-
-    .ticket-recientes {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0;
-    }
-
-    /*------------------------------------ FOOTER (ESCRITORIO) ----------------------------------*/
-    .areas > footer {
-        padding: 0.5rem;
+@media (min-width: 68rem) {
+    .layout-incidencia {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     }
 }
