@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['rol'] )|| $_SESSION['rol'] !== 'tecnico'){
+if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'tecnico') {
     header("Location: index.php");
     exit;
 }
@@ -12,6 +12,19 @@ require_once "../proceso/conexion_bd.php";
 $estados_validos = ["abierta", "en_proceso", "resuelta"];
 $prioridades_validas = ["baja", "media", "alta", "critica"];
 
+$estados_legibles = [
+    "abierta" => "Abierta",
+    "en_proceso" => "En proceso",
+    "resuelta" => "Resuelta"
+];
+
+$prioridades_legibles = [
+    "baja" => "Baja",
+    "media" => "Media",
+    "alta" => "Alta",
+    "critica" => "Crítica"
+];
+
 
 
 if (isset($_GET["prioridad"])) {
@@ -20,7 +33,7 @@ if (isset($_GET["prioridad"])) {
         $prioridad = "critica";
     }
 
-    $titulo_filtro = "prioridad: " . $prioridad;
+    $titulo_filtro = "Incidencias con prioridad " . $prioridades_legibles[$prioridad];
     $sql = "SELECT id, asunto, prioridad, estado, fecha_creacion
             FROM incidencias
             WHERE prioridad = :prioridad
@@ -33,7 +46,7 @@ if (isset($_GET["prioridad"])) {
         $estado = "abierta";
     }
 
-    $titulo_filtro = "estado: " . $estado;
+    $titulo_filtro = "Incidencias en estado " . $estados_legibles[$estado];
     $sql = "SELECT id, asunto, prioridad, estado, fecha_creacion
             FROM incidencias
             WHERE estado = :estado
@@ -48,48 +61,64 @@ $incidencias = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listado de incidencias - <?= htmlspecialchars($titulo_filtro) ?></title>
+    <title><?= htmlspecialchars($titulo_filtro) ?></title>
     <link rel="stylesheet" href="../css/estilos.css">
 </head>
-<body>
-    <h1>Incidencias en estado <?= htmlspecialchars($titulo_filtro) ?></h1>
 
-    <a href="dashboard_tecnico.php">Volver al panel</a>
+<body class="areas">
+    <?php include("../reutilizable/header.php"); ?>
 
-    <?php 
+    <aside class="aside">
+        <?php include("../reutilizable/menu_lateral.php"); ?>
+    </aside>
+
+    <main class="main">
+        <h1 class="centrar"><?= htmlspecialchars($titulo_filtro) ?></h1>
+
+        <?php
         if (empty($incidencias)): ?>
-        <p>No hay incidencias en este estado.</p>
+            <p>No hay incidencias en este estado.</p>
 
-    <?php else: ?>
-        
-        <table border="1" >
+        <?php else: ?>
+            <div class="bloque-tabla-incidencias">
+                <table class="tabla-incidencias">
 
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Asunto</th>
-                    <th>Prioridad</th>
-                    <th>Estado</th>
-                    <th>Fecha de creacion</th>
-                </tr>
-            </thead>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Asunto</th>
+                            <th>Ubicación</th>
+                            <th>Prioridad</th>
+                            <th>Estado</th>
+                            <th>Fecha de creación</th>
+                        </tr>
+                    </thead>
 
-            <tbody>
-                <?php foreach ($incidencias as $incidencia): ?>
-                <tr>
-                    <td><?= htmlspecialchars($incidencia["id"]) ?></td>
-                    <td><?= htmlspecialchars($incidencia["asunto"]) ?></td>
-                    <td><?= htmlspecialchars($incidencia["prioridad"]) ?></td>
-                    <td><?= htmlspecialchars($incidencia["estado"]) ?></td>
-                    <td><?= htmlspecialchars($incidencia["fecha_creacion"]) ?></td>
-                </tr>
-                <?php endforeach; ?>
-            </tbody>
+                    <tbody>
+                        <?php foreach ($incidencias as $incidencia): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($incidencia["id"]) ?></td>
+                                <td><?= htmlspecialchars($incidencia["asunto"]) ?></td>
+                                <td><?= htmlspecialchars($incidencia["ubicacion"] ?? 'sin especificar') ?></td>
+                                <td><?= htmlspecialchars($prioridades_legibles[$incidencia["prioridad"]] ?? $incidencia["prioridad"]) ?></td>
+                                <td><?= htmlspecialchars($estados_legibles[$incidencia["estado"]] ?? $incidencia["estado"]) ?></td>
+                                <td><?= htmlspecialchars($incidencia["fecha_creacion"]) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
 
-        </table>
-    <?php endif; ?>              
+                </table>
+            </div>
+    </main>
+
+    <footer class="footer">
+        <?php include("../reutilizable/footer.php"); ?>
+    </footer>
+<?php endif; ?>
 </body>
+
 </html>

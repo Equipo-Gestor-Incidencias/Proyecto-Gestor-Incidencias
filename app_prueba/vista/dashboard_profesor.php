@@ -50,7 +50,7 @@ $incidenciasResueltas = $stmtResueltos->fetchAll();
         <div class="bloque-tabla" style="margin-bottom: 40px;">
             <table class="tabla">
                 <thead>
-                    <tr><th>id</th><th>DETALLE</th><th>PRIORIDAD</th><th>ESTADO</th><th>FECHA DE CREACION</th></tr>
+                    <tr><th>id</th><th>DETALLE</th><th>UBICACION</th><th>PRIORIDAD</th><th>ESTADO</th><th>FECHA DE CREACION</th></tr>
                 </thead>
                 <tbody>
                     <?php if (empty($incidenciasActivas)): ?>

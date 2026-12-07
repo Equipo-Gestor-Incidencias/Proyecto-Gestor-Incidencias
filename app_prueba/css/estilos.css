@@ -10,6 +10,7 @@ body {
     margin: 0;
     overflow-x: clip;
     background-color: rgb(123, 164, 163);
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
 a {
@@ -113,6 +114,54 @@ ol {
     background-color: rgba(239, 251, 229, 0.71);
 
 }
+/*---------------------------------------- LISTADO DE INCIDENCIAS------------------------------------------------------*/
+
+.centrar{
+    text-align: center;
+}
+
+
+
+.bloque-tabla-incidencias {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 90%;
+    overflow-x: auto;
+    border: 1px solid black;
+    border-radius: 20px;
+    padding: 1rem;
+    margin: 2rem;
+    margin-top: 3rem;
+    background-color: aliceblue;
+
+}
+
+.tabla-incidencias {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-incidencias th,
+.tabla-incidencias td {
+    padding: 10px 12px;
+    text-align: left;
+    border: none;
+    /* Quita cualquier borde previo */
+    border-bottom: 1px solid #cbd5e1;
+    /* Solo línea abajo */
+}
+
+.tabla-incidencias th {
+    border-bottom: 2px solid #94a3b8;
+    /* Línea de abajo un poco más marcada en la cabecera */
+}
+
+
+
+
+
+
 
 /*-------------------------------------    DASHBOARD TECNICO   --------------------------------------------------------*/
 .contenedor-tecnico {
@@ -167,6 +216,10 @@ ol {
     gap: 5px;
     width: 100%;
     overflow-x: auto;
+    border: 1px solid black;
+    border-radius: 20px;
+    padding: 1rem;
+
 }
 
 .tabla {
