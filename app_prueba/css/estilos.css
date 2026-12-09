@@ -132,13 +132,18 @@ body > header {
 }
 
 .sidebar h3 {
-    margin: 0 0 0.25rem;
+    width: 100%;
+    margin: 0 0 0.55rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--borde);
+    text-align: center;
+    color: var(--acento-oscuro);
 }
 
 .sidebar ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.15rem;
+    gap: 0.45rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -146,16 +151,23 @@ body > header {
 
 .sidebar a {
     display: block;
-    padding: 0.4rem 0.55rem;
-    border-radius: 8px;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: var(--superficie);
+    color: var(--acento-oscuro);
     font-size: 0.92rem;
     font-weight: 600;
     text-decoration: none;
+    box-shadow: 0 2px 6px rgb(23 61 57 / 6%);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .sidebar a:hover,
 .sidebar a:focus-visible {
-    background: var(--superficie);
+    background: var(--acento);
+    border-color: var(--acento);
+    color: white;
 }
 
 body > main {
@@ -333,22 +345,30 @@ textarea {
 }
 
 .tarjetas {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
 }
 
+.tarjetas a {
+    text-decoration: none;
+}
+
 .tarjeta {
-    display: grid;
-    align-content: space-between;
-    gap: 0.65rem;
-    min-width: 0;
-    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.45rem;
+    min-width: 10.5rem;
+    padding: 0.9rem 1.35rem;
     border: 1px solid var(--borde);
     border-top: 3px solid var(--cabecera);
     border-radius: var(--radio);
     background: var(--superficie);
     box-shadow: var(--sombra);
+    text-decoration: none;
 }
 
 .tarjeta h3,
