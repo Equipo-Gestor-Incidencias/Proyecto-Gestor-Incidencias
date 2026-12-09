@@ -251,14 +251,14 @@ textarea {
     width: 100%;
     min-width: 38rem;
     border-collapse: collapse;
-    font-size: 0.92rem;
+    font-size: 0.88rem;
 }
 
 .tabla th,
 .tabla td,
 .tabla-incidencias th,
 .tabla-incidencias td {
-    padding: 0.8rem 1rem;
+    padding: 0.55rem 0.75rem;
     text-align: left;
     vertical-align: middle;
 }
@@ -270,6 +270,11 @@ textarea {
     color: var(--acento-oscuro);
     font-size: 0.8rem;
     letter-spacing: 0.025em;
+}
+
+.tabla td:nth-child(7),
+.tabla-incidencias td:nth-child(7) {
+    white-space: nowrap;
 }
 
 .tabla tbody tr + tr,
@@ -285,9 +290,16 @@ textarea {
 
 .tabla td form {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.35rem;
+}
+
+.tabla td form select,
+.tabla td form .boton {
+    min-height: 2.1rem;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.85rem;
 }
 
 /* 4. Inicio de sesión */

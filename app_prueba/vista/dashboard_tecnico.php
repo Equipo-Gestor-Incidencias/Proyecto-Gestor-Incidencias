@@ -14,30 +14,30 @@ $ordenar = $_GET['ordenar'] ?? '';
 
 switch ($ordenar) {
     case 'id':
-        $orderBy = 'id ASC';
+        $orderBy = 'i.id ASC';
         break;
     case 'estado':
-        $orderBy = 'estado ASC';
+        $orderBy = "FIELD(i.estado, 'abierta', 'en_proceso', 'resuelta'), i.fecha_creacion ASC, i.id ASC";
         break;
     case 'prioridad':
-        $orderBy = "FIELD(prioridad, 'critica', 'alta', 'media', 'baja')";
+        $orderBy = "FIELD(i.prioridad, 'critica', 'alta', 'media', 'baja'), i.fecha_creacion ASC, i.id ASC";
         break;
     case 'fecha':
-        $orderBy = 'fecha_creacion DESC, id DESC';
+        $orderBy = 'i.fecha_creacion DESC, i.id DESC';
         break;
     default:
-        $orderBy = 'fecha_creacion DESC, id DESC';
+        $orderBy = "FIELD(i.prioridad, 'critica', 'alta', 'media', 'baja'), i.fecha_creacion ASC, i.id ASC";
         break;
 }
 
 
 //consultas para la tabla de incidencias
-$sql = "SELECT id, asunto, ubicacion, prioridad, estado, fecha_creacion 
-        FROM incidencias
-        ORDER BY $orderBy
-        LIMIT 7";
+$sql = "SELECT i.id, i.asunto, i.ubicacion, i.prioridad, i.estado, i.fecha_creacion, i.id_tecnico, u.nombre AS nombre_tecnico
+        FROM incidencias i
+        LEFT JOIN usuarios u ON i.id_tecnico = u.id
+        ORDER BY $orderBy";
 $stmt = $pdo->query($sql);
-$incidencias = $stmt->fetchAll();
+$incidencias =$stmt->fetchAll();
 
 ?>
 
@@ -110,11 +110,11 @@ $totalCriticos = $pdo->query($sqlCriticos)->fetchColumn();
                     <h2>Tickets Recientes</h2>
                     <form method="GET" action="" class="caja-opcion">
                         <select name="ordenar" onchange="this.form.submit()">
-                            <option value="">ORDENAR POR</option>
-                            <option value="id">por ID</option>
-                            <option value="estado">POR ESTADO</option>
-                            <option value="prioridad">POR PRIORIDAD</option>
-                            <option value="fecha">POR FECHA</option>
+                            <option value="">Ordenar por</option>
+                            <option value="id" <?= $ordenar === 'id' ? 'selected' : '' ?>>ID</option>
+                            <option value="estado" <?= $ordenar === 'estado' ? 'selected' : '' ?>>Estado</option>
+                            <option value="prioridad" <?= $ordenar === 'prioridad' ? 'selected' : '' ?>>Prioridad</option>
+                            <option value="fecha" <?= $ordenar === 'fecha' ? 'selected' : '' ?>>Fecha</option>
                         </select>
                     </form>
                 </div>
@@ -127,18 +127,20 @@ $totalCriticos = $pdo->query($sqlCriticos)->fetchColumn();
                                 <th>Ubicación</th>
                                 <th>Prioridad</th>
                                 <th>Estado</th>
+                                <th>Técnico asignado</th>
                                 <th>Fecha de creacion</th>
                                 <th>Actualizar Estado</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <?php foreach ($incidencias as $incidencia): ?>
+                            <?php foreach ($incidencias as$incidencia): ?>
                                 <tr>
                                     <td><?= htmlspecialchars($incidencia['id']) ?></td>
                                     <td><?= htmlspecialchars($incidencia['asunto']) ?></td>
                                     <td><?= htmlspecialchars($incidencia['ubicacion'] ?? 'Sin especificar') ?></td>
                                     <td><?= htmlspecialchars($incidencia['prioridad']) ?></td>
                                     <td><?= htmlspecialchars($incidencia['estado']) ?></td>
+                                    <td><?= htmlspecialchars(!empty($incidencia['nombre_tecnico']) ?$incidencia['nombre_tecnico'] : 'Sin asignar') ?></td>
                                     <td><?= htmlspecialchars($incidencia['fecha_creacion']) ?></td>
                                     <td>
                                         <form action="../proceso/cambiar_estado_incidencia.php" method="POST">
